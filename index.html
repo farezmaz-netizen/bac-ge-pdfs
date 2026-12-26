@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>أرشيف مواضيع وحلول البكالوريا PDF — تسيير واقتصاد (2008–2026)</title>
+  <style>
+    body { font-family: "Cairo", "Tajawal", "Segoe UI", Tahoma, sans-serif; background: #f5f7fb; color: #0f172a; margin: 0; padding: 28px 16px; line-height: 1.7; }
+    .wrap { max-width: 960px; margin: 0 auto; background: #fff; border-radius: 20px; padding: 28px; box-shadow: 0 10px 30px rgba(11,60,93,.08); }
+    h1 { color: #0b3c5d; margin: 0 0 8px; }
+    .cta { display: inline-block; background: #0b3c5d; color: #fff; padding: 10px 18px; border-radius: 12px; text-decoration: none; font-weight: 800; margin: 10px 0 20px; }
+    .row { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid #e2e8f0; border-radius: 12px; margin-bottom: 8px; flex-wrap: wrap; }
+    .btn { background: #06b6d4; color: #fff; padding: 6px 12px; border-radius: 8px; text-decoration: none; font-size: .84rem; font-weight: 700; }
+    .btn.sol { background: #0f766e; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>أرشيف البكالوريا الرسمية PDF — شعبة تسيير واقتصاد (2008–2026)</h1>
+    <p>408 ملفات PDF (204 مواضيع + 204 حلول نموذجية) لجميع المواد العشر.</p>
+    <a class="cta" href="https://farezmaz-netizen.github.io/deepbac-ge-studio/#exams">افتح القارئ المدمج داخل التطبيق ←</a>
+    <div id="list">جارٍ تحميل الفهرس...</div>
+  </div>
+  <script>
+    fetch('./catalog.json').then(r => r.json()).then(d => {
+      document.getElementById('list').innerHTML = d.exams.map(e => `
+        <div class="row">
+          <div><strong>${e.subjectKey} — بكالوريا ${e.year}</strong> (${e.session})</div>
+          <div style="display:flex;gap:8px;">
+            <a class="btn" href="./${e.paperPath}" target="_blank">الموضوع PDF</a>
+            <a class="btn sol" href="./${e.solutionPath}" target="_blank">الحل PDF</a>
+          </div>
+        </div>
+      `).join('');
+    });
+  </script>
+</body>
+</html>
